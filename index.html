@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanGuard™ — Капча, которую пройдёт только человек</title>
+  <meta name="description" content="Обратный тест Тьюринга: 6 испытаний, на которых любая нейросеть сломается, а человек пройдёт с душой." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍊</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <div class="captcha-card" id="captcha-card">
+      <!-- Top Verification Header -->
+      <header class="card-header">
+        <div class="brand">
+          <div class="brand-shield" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M14 2.5L4.5 6.5V13.2C4.5 19.3 8.55 24.9 14 26.5C19.45 24.9 23.5 19.3 23.5 13.2V6.5L14 2.5Z" fill="url(#shieldGrad)" />
+              <path d="M10.2 14.3L12.8 16.9L18.2 11.4" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="shieldGrad" x1="4.5" y1="2.5" x2="23.5" y2="26.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2563EB" />
+                  <stop offset="1" stop-color="#7C3AED" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">HumanGuard™ <span class="brand-badge">v2.026</span></div>
+            <div class="brand-subtitle">Капча, которую пройдёт только человек</div>
+          </div>
+        </div>
+
+        <button class="sound-toggle" id="sound-toggle" type="button" title="Включить/выключить звуки" aria-label="Переключить звук">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </header>
+
+      <!-- Humanity Progress Meter -->
+      <section class="meter-section" aria-label="Прогресс проверки">
+        <div class="meter-top">
+          <span class="meter-label" id="step-indicator">Проверка 1 из 6</span>
+          <span class="meter-percent" id="humanity-percent">Человечность: 0%</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="humanity-bar" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Dynamic Stage Body -->
+      <section class="stage-body" id="stage-body" aria-live="polite">
+        <!-- Rendered by app.js -->
+      </section>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <span class="footer-note">Ни один светофор и гидрант не пострадал</span>
+        <span class="footer-tag">Для AvitoTech с душой 🍊</span>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
